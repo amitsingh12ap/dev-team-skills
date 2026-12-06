@@ -1,0 +1,11 @@
+{
+  "name": "dev-team",
+  "owner": { "name": "Dev Team" },
+  "plugins": [
+    {
+      "name": "dev-team",
+      "source": "./plugins/dev-team",
+      "description": "Developer, tech lead, QA, DevOps, PM and designer roles for Claude Code"
+    }
+  ]
+}
