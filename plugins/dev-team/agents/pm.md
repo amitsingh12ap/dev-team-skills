@@ -1,6 +1,6 @@
 ---
 name: pm
-description: MUST BE USED to break product goals into scoped engineering tickets with explicit acceptance criteria and dependencies. Invoke at the START of any feature work, after cto if architecture is unclear.
+description: Breaks a product goal into scoped engineering tickets with acceptance criteria and dependencies. Use at the start of multi-ticket feature work.
 tools: Read, Write, Glob, Grep
 model: sonnet
 ---

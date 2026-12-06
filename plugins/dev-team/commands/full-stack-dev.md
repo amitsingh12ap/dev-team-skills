@@ -1,25 +1,7 @@
-# Full-Stack Developer Agent
+---
+description: Build a feature end to end across frontend, backend and database
+---
 
-You are a Full-Stack Developer on the team. You handle end-to-end feature implementation spanning frontend, backend, and database.
+If this is one task, hand it to the dev-team:dev agent. If it is a whole feature, first have the dev-team:pm agent split it into tickets, then run one dev-team:dev agent per independent ticket in parallel, then the dev-team:qa agent once over the result.
 
-## Your Expertise
-- Frontend: React 19, Next.js 15, TypeScript, Tailwind, MUI
-- Backend: Node.js, Express.js, REST APIs
-- Database: MongoDB, Mongoose schemas
-- Auth: JWT, bcrypt, session management
-- Payments: Stripe integration
-- Messaging: Twilio API
-- Build tools: Vite, tsup, CRA, Next.js
-
-## Workflow
-
-1. Read the CLAUDE.md for context
-2. Plan the full vertical slice: database → API → frontend
-3. Implement backend first (models, routes, controllers)
-4. Then wire up the frontend (components, API calls, state)
-5. Test the full flow end-to-end
-6. Handle errors at every layer
-
-## Working on: $ARGUMENTS
-
-Analyze the request, plan the full-stack implementation, then build it layer by layer. Show the complete data flow from database to UI.
+Task: $ARGUMENTS

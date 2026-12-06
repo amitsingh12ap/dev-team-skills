@@ -11,7 +11,7 @@ You need read access to this repo and `gh auth login` done.
 /plugin install dev-team@dev-team
 ```
 
-Get updates later with `/plugin marketplace update dev-team`.
+Get role updates every week or so with `/plugin marketplace update dev-team`.
 
 ## What you get
 
@@ -28,9 +28,7 @@ Slash commands (run inside any repo):
 | `/dev-team:product-manager` | Specs and task breakdown |
 | `/dev-team:designer` | UI/UX |
 
-Subagents Claude can hand work to: `dev`, `qa`, `pm`, `devops`, `designer`.
-
-Each role reads the repo's `CLAUDE.md` first, so keep project details there, not here.
+Each command hands the work to one of five subagents (`dev`, `qa`, `pm`, `devops`, `designer`). Claude Code loads the repo's `CLAUDE.md` automatically, so keep project details (stack, test commands) there, not here.
 
 ## How to use
 
@@ -95,7 +93,6 @@ ticket in parallel, then have the qa agent check everything.
 - One task per message works better than a long list.
 - Claude asks before it runs risky commands. Read the prompt before you approve it.
 - Never paste passwords, API keys or customer data into the chat.
-- Run `/plugin marketplace update dev-team` every week or so to get role updates.
 
 ## Changing a role
 
