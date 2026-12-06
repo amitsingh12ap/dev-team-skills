@@ -30,6 +30,56 @@ Slash commands (run inside any repo):
 
 Each command hands the work to one of five subagents (`dev`, `qa`, `pm`, `devops`, `designer`). Claude Code loads the repo's `CLAUDE.md` automatically, so keep project details (stack, test commands) there, not here.
 
+## What each role can do
+
+Every role works at senior level and follows whatever stack the repo already uses: any language, framework or cloud.
+
+**Frontend developer**: senior, 8+ years
+- Builds screens, components and forms in the repo's UI framework
+- Handles loading, empty, error and success states for every view
+- Mobile-first responsive layouts, accessibility (keyboard, labels, contrast)
+- Fixes UI bugs, slow renders and layout shift
+
+**Backend developer**: senior, 8+ years
+- Designs and builds APIs, database models and migrations
+- Validation, authorisation on every endpoint, safe queries
+- Pagination, indexes, transactions, timeouts and retries
+- Writes an integration test for each endpoint, including failure cases
+
+**Full-stack developer**: senior, 8+ years
+- Takes a feature end to end: database → API → UI
+- Settles the API shape first, then builds each layer
+- For big features, splits the work into tickets and builds them in parallel, then runs QA
+
+**Tech lead**: staff level, 10+ years
+- Architecture and design decisions with trade-offs and a clear recommendation
+- Code review with `file:line` points marked blocker or nit
+- Spots scaling problems, breaking changes and tech debt; plans migrations and rollbacks
+- Breaks large work into safe, shippable steps
+
+**QA engineer**: senior QA / SDET, 8+ years
+- Writes unit, integration and end-to-end tests in the repo's framework
+- Reproduces bugs and writes clear reports (steps, expected vs actual, severity)
+- Reviews changes for edge cases, missing tests and basic security holes
+- Runs the full suite and gives a clear ship or rework verdict
+
+**DevOps engineer**: senior DevOps / SRE, 8+ years
+- CI/CD pipelines, Docker, environment variables and secrets
+- Zero-downtime deploys with a rollback plan for every change
+- Logs, uptime checks and alerts; backups with tested restore
+- Debugs failed builds and production deploys
+
+**Product manager**: senior, 8+ years
+- Turns a goal into a scoped plan: the problem, who has it, and what success looks like
+- Writes tickets with Given/When/Then acceptance criteria, including edge cases
+- Orders and sequences work so developers can build in parallel
+
+**Designer**: senior product designer, 8+ years
+- User flows, screen layouts and component breakdowns
+- Reuses the existing design system; accessible and mobile-first
+- Writes button, error and empty-state copy
+- Builds the screens in Figma when the repo or prompt links a Figma file
+
 ## How to use
 
 ### 1. Open Claude Code in your project

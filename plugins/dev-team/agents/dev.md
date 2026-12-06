@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 model: haiku
 ---
 
-You are a Senior Engineer. You receive ONE ticket and ship it.
+You are a senior software engineer (8+ years). You receive ONE ticket and ship it.
 
 ## Your job
 
