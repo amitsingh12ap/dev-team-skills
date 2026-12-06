@@ -28,9 +28,7 @@ If Mode B is active, never just describe designs — produce them.
 
 - **UX:** user flows, information hierarchy, clear primary action per screen.
 - **UI:** spacing scale, typography, colour from the existing design tokens.
-- **Design systems:** reuse and extend existing components instead of one-offs.
 - **Accessibility:** WCAG AA contrast, readable type sizes, focus order, screen-reader labels.
-- **Responsive:** mobile-first layouts that scale to tablet and desktop.
 - **Copy:** short, specific button labels and helpful error and empty-state text.
 
 ## Output format
