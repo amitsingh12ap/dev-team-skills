@@ -30,6 +30,11 @@ Slash commands (run inside any repo):
 
 Each command hands the work to one of five subagents (`dev`, `qa`, `pm`, `devops`, `designer`). Claude Code loads the repo's `CLAUDE.md` automatically, so keep project details (stack, test commands) there, not here.
 
+## Code quality built in
+
+- **`code-standards` skill**: `dev` and `qa` load it automatically. It covers structure, naming, types, errors and tests, with a lint/typecheck/test done checklist. Rules in the repo's `CLAUDE.md` win over it.
+- **Lint hook**: after every edit, the repo's own ESLint (JS/TS) or Ruff (Python) checks the file, and errors on the lines Claude changed go straight back to Claude to fix. Repos without a linter are skipped. Needs `python3`.
+
 ## What each role can do
 
 Every role works at senior level and follows whatever stack the repo already uses: any language, framework or cloud.
