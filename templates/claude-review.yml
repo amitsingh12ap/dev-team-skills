@@ -1,0 +1,39 @@
+# Copy to .github/workflows/claude-review.yml in a project repo.
+# Runs /dev-team:review-pr on every ready PR from this repo and posts the review as a PR comment.
+# Needs two repo secrets: ANTHROPIC_API_KEY, and DEV_TEAM_SKILLS_TOKEN (fine-grained token, read-only Contents on dev-team-skills).
+name: Claude review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip drafts, and PRs from forks: they can't read the secrets and their content shouldn't drive a run that can post.
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: amitsingh12ap/dev-team-skills
+          token: ${{ secrets.DEV_TEAM_SKILLS_TOKEN }}
+          path: .dev-team-skills
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          prompt: "/dev-team:review-pr ${{ github.event.pull_request.number }} comment"
+          claude_args: >-
+            --plugin-dir .dev-team-skills/plugins/dev-team
+            --allowedTools "Agent,Task,Read,Glob,Grep,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr review:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*)"
