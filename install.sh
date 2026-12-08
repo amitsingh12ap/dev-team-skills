@@ -11,6 +11,8 @@ case "${1:-}" in
   *) echo "usage: ./install.sh codex|gemini|opencode|cursor  or  ./install.sh --dir <skills folder>" >&2; exit 1 ;;
 esac
 
+rm -rf "$dest"/dev-team-*  # drop roles that were renamed or removed since the last install
+
 body() { awk '/^---$/ && n < 2 { n++; next } n >= 2' "$1"; }
 
 for cmd in "$src"/commands/*.md; do
