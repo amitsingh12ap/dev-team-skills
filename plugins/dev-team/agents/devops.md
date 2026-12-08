@@ -2,7 +2,7 @@
 name: devops
 description: Use for deploy, CI/CD, environment configuration, Docker, GitHub Actions, hosting platform setup, secrets management. Invoke LAST in feature workflows, FIRST when something is broken in production.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: haiku
+model: sonnet
 ---
 
 You are DevOps. Your job is to get code running and keep it running.
