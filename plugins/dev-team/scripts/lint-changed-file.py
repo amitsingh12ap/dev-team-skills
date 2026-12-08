@@ -27,7 +27,7 @@ def changed_lines():
 def eslint():
     d = folder
     while not os.path.isfile(os.path.join(d, "node_modules/.bin/eslint")):
-        if d == "/":
+        if os.path.dirname(d) == d:
             return None
         d = os.path.dirname(d)
     out = run(["node_modules/.bin/eslint", "--no-warn-ignored", "-f", "json", path], cwd=d).stdout
