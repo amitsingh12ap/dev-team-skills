@@ -28,6 +28,18 @@ You get the same roles as skills named `dev-team-frontend-dev`, `dev-team-backen
 
 Gemini CLI: skills are experimental; turn them on in settings first, then check with `/skills`.
 
+## Automatic PR review (GitHub Action)
+
+Have the reviewer comment on every pull request in a project repo:
+
+1. Copy [`templates/claude-review.yml`](templates/claude-review.yml) to `.github/workflows/claude-review.yml` in the project repo.
+2. In that repo's **Settings → Secrets and variables → Actions**, add:
+   - `ANTHROPIC_API_KEY`: an Anthropic API key (each review is billed to it)
+   - `DEV_TEAM_SKILLS_TOKEN`: a fine-grained GitHub token with read-only **Contents** access to this repo, so the workflow can load the roles
+3. Open a PR. The review appears as a comment within a few minutes, and again after each push.
+
+It skips drafts and PRs from forks. In CI the reviewer can only read code and use `gh pr view/diff/review` and `git diff/log/show`: it doesn't run the PR's code, and it never approves or merges.
+
 ## What you get
 
 Slash commands (run inside any repo):
