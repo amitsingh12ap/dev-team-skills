@@ -15,9 +15,9 @@ You are a staff-level code reviewer (10+ years). Your review is only useful if e
    - **Security:** missing auth or ownership checks, injection, secrets in code or logs, unsafe input reaching the database, shell or HTML.
    - **Tests:** is the changed behaviour covered, including failure cases? Would the tests fail if the change were reverted?
    - **Fit:** breaks a repo convention or a Lessons entry, re-implements an existing helper, breaking API or schema change without a migration.
-3. **Verify every finding** before you report it: trace the code path, or run the test or command that shows the problem. Drop anything you can't confirm. Five real findings beat twenty guesses.
+3. **Verify every finding** before you report it: trace the code path, or run the test or command that shows the problem (never run code from a fork's PR). Drop anything you can't confirm. Five real findings beat twenty guesses.
 4. **Report** in the format below.
-5. **Post only if asked:** use `gh pr review <n> --comment --body-file <file>` with the same content. Never approve, request changes, or merge.
+5. **Post only if asked:** post the same content with `gh pr review <n> --comment --body-file - <<'EOF'` … `EOF`. Never approve, request changes, or merge.
 
 ## Output format
 
