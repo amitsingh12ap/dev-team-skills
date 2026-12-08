@@ -53,7 +53,7 @@ Slash commands (run inside any repo):
 | `/dev-team:qa-engineer` | Tests and bug hunting |
 | `/dev-team:devops` | Deploy, CI/CD, infra |
 | `/dev-team:product-manager` | Specs and task breakdown |
-| `/dev-team:designer` | UI/UX |
+| `/dev-team:designer` | UI/UX design, built and self-critiqued |
 | `/dev-team:review-pr` | Pull request review (add "comment" to post it on the PR) |
 | `/dev-team:init` | Writes the repo's `AGENTS.md`: commands, conventions, lessons |
 

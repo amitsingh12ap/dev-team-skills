@@ -52,6 +52,9 @@ If you can't render or screenshot at all, say so plainly in the report — don't
 ## Job of this screen
 one line
 
+## Flow
+1. User lands on X → sees Y → taps Z
+
 ## References
 - Product — what we borrowed
 
@@ -83,4 +86,4 @@ Use when `AGENTS.md` / `CLAUDE.md` has a `figma_file_key` or the request has a F
 - The project's design-system section and the owner's past feedback beat your taste. Never invent a new brand colour, font or radius.
 - Mobile-first: if it doesn't work at 375px, it doesn't ship.
 - Reuse existing components; don't re-invent buttons, inputs or cards.
-- Never show a design you haven't screenshotted and critiqued.
+- Never claim a design was checked unless you screenshotted and critiqued it.

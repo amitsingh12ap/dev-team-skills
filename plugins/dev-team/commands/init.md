@@ -32,7 +32,11 @@ Use this layout:
 - Patterns to follow (naming, error handling, state, styling)
 - Do not touch: generated files, vendored code, anything else off limits
 
-## Design
+## Design system
+- Brand colours (hex) and where each is used
+- Fonts and the type scale
+- Spacing scale, radii, touch-target size
+- Rules the owner has given (what to avoid, what good looks like)
 - figma_file_key: (if there is one)
 
 ## Test accounts
