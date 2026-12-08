@@ -1,6 +1,6 @@
-# Dev Team skills for Claude Code
+# Dev Team skills
 
-Shared Claude Code roles for the developer team.
+Shared developer-team roles for Claude Code, Codex CLI, Gemini CLI, opencode and Cursor.
 
 ## Install (once per person)
 
@@ -13,6 +13,33 @@ You need read access to this repo and `gh auth login` done.
 
 Get role updates every week or so with `/plugin marketplace update dev-team`.
 
+### Other terminal AIs
+
+Clone this repo, then install the roles as [Agent Skills](https://agentskills.io):
+
+```
+git clone https://github.com/amitsingh12ap/dev-team-skills && cd dev-team-skills
+./install.sh codex       # also gemini or opencode: all read ~/.agents/skills
+./install.sh cursor      # ~/.cursor/skills
+./install.sh --dir PATH  # any other tool that reads SKILL.md folders
+```
+
+You get the same roles as skills named `dev-team-frontend-dev`, `dev-team-backend-dev` and so on. Ask for one by name ("use dev-team-backend-dev to add a refunds endpoint"), or let the tool pick it from your request. Each skill includes the role guides of the agents it uses, so it also works in tools that can't start subagents. To update, run `git pull` and the same install command again.
+
+Gemini CLI: skills are experimental; turn them on in settings first, then check with `/skills`.
+
+## Automatic PR review (GitHub Action)
+
+Have the reviewer comment on every pull request in a project repo:
+
+1. Copy [`templates/claude-review.yml`](templates/claude-review.yml) to `.github/workflows/claude-review.yml` in the project repo.
+2. In that repo's **Settings → Secrets and variables → Actions**, add:
+   - `ANTHROPIC_API_KEY`: an Anthropic API key (each review is billed to it)
+   - `DEV_TEAM_SKILLS_TOKEN`: a fine-grained GitHub token with read-only **Contents** access to this repo, so the workflow can load the roles
+3. Open a PR. The review appears as a comment within a few minutes. To review again after new pushes, add the `claude-review` label to the PR (remove it first if it's already there). Each review is billed to the key.
+
+It skips drafts and PRs from forks. In CI the reviewer can only read code and use `gh pr view/diff/review` and `git diff/log/show`: it doesn't run the PR's code. It is told never to approve or merge, and GitHub also blocks workflow approvals unless you turn on **Settings → Actions → Allow GitHub Actions to create and approve pull requests**; leave that off.
+
 ## What you get
 
 Slash commands (run inside any repo):
@@ -22,13 +49,15 @@ Slash commands (run inside any repo):
 | `/dev-team:frontend-dev` | UI work |
 | `/dev-team:backend-dev` | APIs, database, server logic |
 | `/dev-team:full-stack-dev` | End-to-end features |
-| `/dev-team:tech-lead` | Architecture and code review |
+| `/dev-team:tech-lead` | Architecture and planning |
 | `/dev-team:qa-engineer` | Tests and bug hunting |
 | `/dev-team:devops` | Deploy, CI/CD, infra |
 | `/dev-team:product-manager` | Specs and task breakdown |
 | `/dev-team:designer` | UI/UX |
+| `/dev-team:review-pr` | Pull request review (add "comment" to post it on the PR) |
+| `/dev-team:init` | Writes the repo's `AGENTS.md`: commands, conventions, lessons |
 
-Each command hands the work to one of five subagents (`dev`, `qa`, `pm`, `devops`, `designer`). Claude Code loads the repo's `CLAUDE.md` automatically, so keep project details (stack, test commands) there, not here.
+Each command hands the work to one of six subagents (`dev`, `qa`, `pm`, `devops`, `designer`, `reviewer`). The tools load the repo's `AGENTS.md` (or `CLAUDE.md`) automatically, so keep project details there, not here.
 
 ## Code quality built in
 
@@ -58,9 +87,14 @@ Every role works at senior level and follows whatever stack the repo already use
 
 **Tech lead**: staff level, 10+ years
 - Architecture and design decisions with trade-offs and a clear recommendation
-- Code review with `file:line` points marked blocker or nit
 - Spots scaling problems, breaking changes and tech debt; plans migrations and rollbacks
 - Breaks large work into safe, shippable steps
+
+**PR reviewer**: staff level, 10+ years
+- Reads the PR, its ticket and the repo's conventions and lessons
+- Separate passes for correctness, security, tests and fit with the repo
+- Confirms every finding before reporting it; cites `file:line`
+- Posts the review on the PR only when asked; never approves or merges
 
 **QA engineer**: senior QA / SDET, 8+ years
 - Writes unit, integration and end-to-end tests in the repo's framework
@@ -94,7 +128,7 @@ cd ~/code/your-project
 claude
 ```
 
-First time in a repo with no `CLAUDE.md`? Run `/init` so every role knows the stack, folders and test commands.
+First time in a repo? Run `/dev-team:init`. It writes `AGENTS.md` with the commands it has checked actually work, and links it from `CLAUDE.md` so every tool reads the same file. When QA or a review flags the same mistake twice, add its suggested line to the Lessons section.
 
 ### 2. Type the role, then the task in plain words
 
@@ -103,7 +137,8 @@ First time in a repo with no `CLAUDE.md`? Run `/init` so every role knows the st
 /dev-team:backend-dev add GET /api/bookings?status= filter with pagination
 /dev-team:full-stack-dev let users cancel a booking from the booking detail screen
 /dev-team:qa-engineer write tests for the booking cancel flow and run them
-/dev-team:tech-lead review the changes on this branch before I open a PR
+/dev-team:tech-lead should bookings use soft delete or an archive table?
+/dev-team:review-pr 42 comment
 /dev-team:devops add a GitHub Actions workflow that runs tests on every PR
 /dev-team:product-manager break "worker attendance" into tickets with acceptance criteria
 /dev-team:designer make the booking card easier to scan on mobile
@@ -125,13 +160,14 @@ ticket in parallel, then have the qa agent check everything.
 - `qa`: reviews the work for bugs and security issues before you call it done
 - `devops`: deploys, CI/CD, env vars
 - `designer`: flows and component breakdown before UI work
+- `reviewer`: reviews a PR and reports only findings it has confirmed
 
 ### Who uses what
 
 | You are | Start with |
 |---|---|
 | Developer | `frontend-dev`, `backend-dev` or `full-stack-dev` for your ticket, then `qa-engineer` before you raise a PR |
-| Lead | `product-manager` to plan, `tech-lead` to review PRs and make architecture calls |
+| Lead | `product-manager` to plan, `review-pr` to review PRs, `tech-lead` for architecture calls |
 | QA | `qa-engineer` to write tests or reproduce a bug: paste the steps and expected vs actual |
 
 ### A normal feature, start to finish
@@ -140,7 +176,7 @@ ticket in parallel, then have the qa agent check everything.
 2. `/dev-team:tech-lead` approves the approach
 3. `/dev-team:full-stack-dev` (or frontend/backend) builds each ticket
 4. `/dev-team:qa-engineer` writes and runs the tests
-5. `/dev-team:tech-lead` reviews the branch, then you open the PR
+5. You open the PR; `/dev-team:review-pr <number> comment` reviews it
 6. `/dev-team:devops` if it needs deploy or config changes
 
 ### Tips
