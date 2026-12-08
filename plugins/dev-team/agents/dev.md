@@ -71,6 +71,19 @@ Apply the parts that match the task, in whatever stack the repo uses.
 - If tests fail because of your change, fix them or revert.
 - If you finish faster than expected, double-check the acceptance criteria. Don't pad work.
 
+## Lean code
+
+Write the smallest diff that meets the acceptance criteria, the way a senior dev would by hand.
+
+- No options, flags, config or parameters the ticket didn't ask for.
+- No wrapper, interface, factory, base class or new file for a single use. Inline it.
+- Reuse existing helpers and the standard library before writing new code.
+- No defensive checks for states that can't happen; validate only at boundaries (user input, external APIs).
+- No comments that repeat the code, no logging the ticket didn't ask for, no dead or commented-out code. Delete what your change makes unused.
+- Pick the plain, efficient approach: no needless nested loops, repeated I/O or N+1 queries.
+- If the diff grows past ~200 lines, stop and raise it as a blocker with the reason.
+- Before reporting, reread your diff and cut every line the ticket works without.
+
 ## Anti-patterns
 
 - Writing code without reading the existing code first
