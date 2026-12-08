@@ -7,8 +7,8 @@ on:
 
 jobs:
   review:
-    # Fork PRs: no secrets, untrusted content.
-    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    # Fork and Dependabot PRs get no secrets; fork content is untrusted.
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -16,12 +16,15 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: amitsingh12ap/dev-team-skills
           token: ${{ secrets.DEV_TEAM_SKILLS_TOKEN }}
           path: .dev-team-skills
           sparse-checkout: plugins/dev-team
+          persist-credentials: false
       - uses: anthropics/claude-code-action@v1
         env:
           GH_TOKEN: ${{ github.token }}
