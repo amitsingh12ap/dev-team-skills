@@ -22,8 +22,12 @@ for cmd in "$src"/commands/*.md; do
     echo "name: dev-team-$role"
     grep -m1 '^description:' "$cmd"
     echo "---"
-    body "$cmd" | sed 's/^Task: \$ARGUMENTS$/Task: the request you were given./'
-    for agent in $(grep -o 'dev-team:[a-z]*' "$cmd" | sort -u | cut -d: -f2); do
+    body "$cmd" | sed 's/\$ARGUMENTS/the request you were given/'
+    agents="$(grep -o 'dev-team:[a-z]*' "$cmd" | sort -u | cut -d: -f2 || true)"
+    if [ -n "$agents" ]; then
+      printf "\nIf you can't start subagents, do these steps yourself, one after another, following each agent's role guide below.\n"
+    fi
+    for agent in $agents; do
       echo
       echo "# Role guide: dev-team:$agent agent"
       body "$src/agents/$agent.md"
