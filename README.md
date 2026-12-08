@@ -113,10 +113,11 @@ Every role works at senior level and follows whatever stack the repo already use
 - Writes tickets with Given/When/Then acceptance criteria, including edge cases
 - Orders and sequences work so developers can build in parallel
 
-**Designer**: senior product designer, 8+ years
-- User flows, screen layouts and component breakdowns
-- Reuses the existing design system; accessible and mobile-first
-- Writes button, error and empty-state copy
+**Designer**: principal product designer, 15+ years (runs on Opus)
+- Follows the `## Design system` section of your `AGENTS.md` / `CLAUDE.md` (brand, type, spacing) over its own taste
+- Studies 2–3 best-in-class products first and names what it borrows
+- Builds the real screen, screenshots it at 375px and 1280px, critiques it against a strict checklist and fixes it before showing you
+- Designs loading, empty, error and long-content states, with real copy
 - Builds the screens in Figma when the repo or prompt links a Figma file
 
 ## How to use
@@ -159,7 +160,7 @@ ticket in parallel, then have the qa agent check everything.
 - `dev`: builds one ticket
 - `qa`: reviews the work for bugs and security issues before you call it done
 - `devops`: deploys, CI/CD, env vars
-- `designer`: flows and component breakdown before UI work
+- `designer`: designs, builds and self-critiques screens before UI work
 - `reviewer`: reviews a PR and reports only findings it has confirmed
 
 ### Who uses what
