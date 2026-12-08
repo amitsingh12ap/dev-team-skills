@@ -1,6 +1,6 @@
-# Dev Team skills for Claude Code
+# Dev Team skills
 
-Shared Claude Code roles for the developer team.
+Shared developer-team roles for Claude Code, Codex CLI, Gemini CLI, opencode and Cursor.
 
 ## Install (once per person)
 
@@ -12,6 +12,21 @@ You need read access to this repo and `gh auth login` done.
 ```
 
 Get role updates every week or so with `/plugin marketplace update dev-team`.
+
+### Other terminal AIs
+
+Clone this repo, then install the roles as [Agent Skills](https://agentskills.io):
+
+```
+git clone https://github.com/amitsingh12ap/dev-team-skills && cd dev-team-skills
+./install.sh codex       # also gemini or opencode: all read ~/.agents/skills
+./install.sh cursor      # ~/.cursor/skills
+./install.sh --dir PATH  # any other tool that reads SKILL.md folders
+```
+
+You get the same eight roles as skills named `dev-team-frontend-dev`, `dev-team-backend-dev` and so on. Ask for one by name ("use dev-team-backend-dev to add a refunds endpoint"), or let the tool pick it from your request. Each skill includes the role guides of the agents it uses, so it also works in tools that can't start subagents. To update, run `git pull` and the same install command again.
+
+Gemini CLI: skills are experimental; turn them on in settings first, then check with `/skills`.
 
 ## What you get
 
@@ -89,7 +104,7 @@ cd ~/code/your-project
 claude
 ```
 
-First time in a repo with no `CLAUDE.md`? Run `/init` so every role knows the stack, folders and test commands.
+First time in a repo with no `CLAUDE.md` or `AGENTS.md`? Run `/init` so every role knows the stack, folders and test commands. Other tools read `AGENTS.md`; if you use both, keep the details in `AGENTS.md` and put `@AGENTS.md` in `CLAUDE.md`.
 
 ### 2. Type the role, then the task in plain words
 
