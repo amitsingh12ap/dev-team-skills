@@ -37,7 +37,7 @@ Slash commands (run inside any repo):
 | `/dev-team:frontend-dev` | UI work |
 | `/dev-team:backend-dev` | APIs, database, server logic |
 | `/dev-team:full-stack-dev` | End-to-end features |
-| `/dev-team:tech-lead` | Architecture and code review |
+| `/dev-team:tech-lead` | Architecture and planning |
 | `/dev-team:qa-engineer` | Tests and bug hunting |
 | `/dev-team:devops` | Deploy, CI/CD, infra |
 | `/dev-team:product-manager` | Specs and task breakdown |
@@ -45,7 +45,7 @@ Slash commands (run inside any repo):
 | `/dev-team:review-pr` | Pull request review (add "comment" to post it on the PR) |
 | `/dev-team:init` | Writes the repo's `AGENTS.md`: commands, conventions, lessons |
 
-Each command hands the work to one of six subagents (`dev`, `qa`, `pm`, `devops`, `designer`, `reviewer`). Every role reads the repo's `AGENTS.md` (or `CLAUDE.md`) for how to run, test and check the code, so keep project details there, not here. Run `/dev-team:init` once per repo to create it.
+Each command hands the work to one of six subagents (`dev`, `qa`, `pm`, `devops`, `designer`, `reviewer`). The tools load the repo's `AGENTS.md` (or `CLAUDE.md`) automatically, so keep project details there, not here.
 
 ## What each role can do
 
@@ -70,7 +70,6 @@ Every role works at senior level and follows whatever stack the repo already use
 
 **Tech lead**: staff level, 10+ years
 - Architecture and design decisions with trade-offs and a clear recommendation
-- Code review with `file:line` points marked blocker or nit
 - Spots scaling problems, breaking changes and tech debt; plans migrations and rollbacks
 - Breaks large work into safe, shippable steps
 
