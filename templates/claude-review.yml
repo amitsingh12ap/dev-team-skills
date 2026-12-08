@@ -1,11 +1,9 @@
-# Copy to .github/workflows/claude-review.yml in a project repo.
-# Runs /dev-team:review-pr on every ready PR from this repo and posts the review as a PR comment.
-# Needs two repo secrets: ANTHROPIC_API_KEY, and DEV_TEAM_SKILLS_TOKEN (fine-grained token, read-only Contents on dev-team-skills).
+# Setup: dev-team-skills README, "Automatic PR review".
 name: Claude review
 
 on:
   pull_request:
-    types: [opened, synchronize, ready_for_review, reopened]
+    types: [opened, ready_for_review, reopened]
 
 concurrency:
   group: claude-review-${{ github.event.pull_request.number }}
@@ -13,7 +11,7 @@ concurrency:
 
 jobs:
   review:
-    # Skip drafts, and PRs from forks: they can't read the secrets and their content shouldn't drive a run that can post.
+    # Fork PRs: no secrets, untrusted content.
     if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -27,6 +25,7 @@ jobs:
           repository: amitsingh12ap/dev-team-skills
           token: ${{ secrets.DEV_TEAM_SKILLS_TOKEN }}
           path: .dev-team-skills
+          sparse-checkout: plugins/dev-team
       - uses: anthropics/claude-code-action@v1
         env:
           GH_TOKEN: ${{ github.token }}
