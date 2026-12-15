@@ -69,3 +69,19 @@ for agent in "$src"/agents/*.md; do
   } > "$out"
   echo "installed $out"
 done
+
+codex_home="$(dirname "$agents_dir")"
+mkdir -p "$codex_home/hooks"
+cp "$src/scripts/lint-changed-file.py" "$codex_home/hooks/dev-team-lint-changed-file.py"
+python3 - "$codex_home" <<'PY'
+import json, os, sys
+home = sys.argv[1]
+path = os.path.join(home, "hooks.json")
+config = json.load(open(path)) if os.path.exists(path) else {}
+groups = config.setdefault("hooks", {}).setdefault("PostToolUse", [])
+groups[:] = [g for g in groups if "dev-team-lint" not in json.dumps(g)]
+script = os.path.join(home, "hooks", "dev-team-lint-changed-file.py")
+groups.append({"matcher": "apply_patch", "hooks": [{"type": "command", "command": f'python3 "{script}"', "statusMessage": "Linting changed lines"}]})
+json.dump(config, open(path, "w"), indent=2)
+PY
+echo "installed $codex_home/hooks.json (lint hook; approve it once with /hooks in Codex)"
