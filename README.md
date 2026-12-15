@@ -24,7 +24,9 @@ git clone https://github.com/amitsingh12ap/dev-team-skills && cd dev-team-skills
 ./install.sh --dir PATH  # any other tool that reads SKILL.md folders
 ```
 
-You get the same roles as skills named `dev-team-frontend-dev`, `dev-team-backend-dev` and so on. Ask for one by name ("use dev-team-backend-dev to add a refunds endpoint"), or let the tool pick it from your request. Each skill includes the role guides of the agents it uses, so it also works in tools that can't start subagents. To update, run `git pull` and the same install command again.
+You get the same roles as skills named `dev-team-frontend-dev`, `dev-team-backend-dev` and so on. Ask for one by name ("use dev-team-backend-dev to add a refunds endpoint"); some tools also pick one from your request. Each skill includes the role guides of the agents it uses, so it also works in tools that can't start subagents. To update, run `git pull` and the same install command again.
+
+Codex: `./install.sh codex` also installs the agents as Codex subagents in `~/.codex/agents` (`dev-team-dev`, `dev-team-qa`, `dev-team-pm`, …), so `dev-team-full-stack-dev` splits work across them as it does in Claude Code. Codex only sees skill names, not descriptions, so call a role by name: type `$dev-team-backend-dev add a refunds endpoint`, or pick one from `/skills`. The lint-on-edit hook is Claude Code only for now.
 
 Gemini CLI: skills are experimental; turn them on in settings first, then check with `/skills`.
 
