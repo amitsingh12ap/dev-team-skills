@@ -28,18 +28,20 @@ for cmd in "$src"/commands/*.md; do
     echo "name: dev-team-$role"
     grep -m1 '^description:' "$cmd"
     echo "---"
-    if [ -n "$agents" ] && [ -n "$agents_dir" ]; then
-      printf "\nSpawn the named dev-team-* subagents to do this work; that is what they are for. If you can't spawn subagents, read their instructions in $agents_dir/dev-team-<name>.toml and do their steps yourself, one after another.\n"
-      body "$cmd" | sed -e 's/\$ARGUMENTS/the request you were given/' -e 's/dev-team:\([a-z]*\) agent/dev-team-\1 subagent/g'
+    sub='s/\$ARGUMENTS/the request you were given/'
+    if [ -n "$agents_dir" ]; then
+      sub="$sub;s/dev-team:\([a-z]*\) agent/dev-team-\1 subagent/g"
+      intro="Spawn the named dev-team-* subagents to do this work; that is what they are for. If you can't spawn subagents, read their instructions in $agents_dir/dev-team-<name>.toml and do their steps yourself, one after another."
     else
-      [ -n "$agents" ] && printf "\nIf you can't start subagents, do these steps yourself, one after another, following each agent's role guide below.\n"
-      body "$cmd" | sed 's/\$ARGUMENTS/the request you were given/'
-      for agent in $agents; do
-        echo
-        echo "# Role guide: dev-team:$agent agent"
-        body "$src/agents/$agent.md"
-      done
+      intro="If you can't start subagents, do these steps yourself, one after another, following each agent's role guide below."
     fi
+    if [ -n "$agents" ]; then printf '\n%s\n' "$intro"; fi
+    body "$cmd" | sed "$sub"
+    [ -n "$agents_dir" ] || for agent in $agents; do
+      echo
+      echo "# Role guide: dev-team:$agent agent"
+      body "$src/agents/$agent.md"
+    done
   } > "$out/SKILL.md"
   echo "installed $out"
 done
