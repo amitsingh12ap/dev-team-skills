@@ -28,6 +28,8 @@ You get the same roles as skills named `dev-team-frontend-dev`, `dev-team-backen
 
 Codex: `./install.sh codex` also installs the agents as Codex subagents in `~/.codex/agents` (`dev-team-dev`, `dev-team-qa`, `dev-team-pm`, …), so `dev-team-full-stack-dev` splits work across them as it does in Claude Code. Codex only sees skill names, not descriptions, so call a role by name: type `$dev-team-backend-dev add a refunds endpoint`, or pick one from `/skills`. It also installs the lint hook into `~/.codex/hooks.json` (your own hooks there are kept); approve it once with `/hooks` in Codex.
 
+First time in a repo with Codex? Run `$dev-team-init` once. Codex reads `AGENTS.md`, not `CLAUDE.md`, so without it Codex misses the repo's commands, conventions and Lessons.
+
 Gemini CLI: skills are experimental; turn them on in settings first, then check with `/skills`.
 
 ## Automatic PR review (GitHub Action)
