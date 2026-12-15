@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Lints the file Claude just edited with the repo's own linter and reports
-errors on changed lines only; exit 2 sends them back to Claude."""
+"""Lints the files the agent just edited with the repo's own linter and reports
+errors on changed lines only; exit 2 sends them back to the agent.
+Claude Code sends tool_input.file_path; Codex sends an apply_patch in tool_input.command."""
 import json, os, re, shutil, subprocess, sys
 
-path = json.load(sys.stdin).get("tool_input", {}).get("file_path", "")
-if not os.path.isfile(path):
-    sys.exit(0)
-folder = os.path.dirname(path)
+event = json.load(sys.stdin)
+tool_input = event.get("tool_input", {})
+if "file_path" in tool_input:
+    paths = [tool_input["file_path"]]
+else:
+    patch = tool_input.get("command", "")
+    paths = [os.path.join(event.get("cwd", ""), p.strip())
+             for p in re.findall(r"^\*\*\* (?:Update File|Add File|Move to): (.+)$", patch, re.M)]
 
 
-def run(cmd, cwd=folder):
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+def run(cmd, cwd=None):
+    return subprocess.run(cmd, cwd=cwd or folder, capture_output=True, text=True)
 
 
 def changed_lines():
@@ -43,14 +48,19 @@ def ruff():
 
 
 LINTERS = {".js": eslint, ".jsx": eslint, ".ts": eslint, ".tsx": eslint, ".mjs": eslint, ".cjs": eslint, ".py": ruff}
-linter = LINTERS.get(os.path.splitext(path)[1])
-errors = linter() if linter else None
-if not errors:
-    sys.exit(0)
-lines = changed_lines()
-if lines is not None:
-    errors = [e for e in errors if e[0] in lines]
-if errors:
-    report = "\n".join(f"  line {n}: {msg}" for n, msg in errors)
-    print(f"Lint errors in lines you changed in {path}, fix them:\n{report}", file=sys.stderr)
+reports = []
+for path in paths:
+    linter = LINTERS.get(os.path.splitext(path)[1])
+    if not linter or not os.path.isfile(path):
+        continue
+    folder = os.path.dirname(path)
+    errors = linter() or []
+    lines = changed_lines() if errors else None
+    if lines is not None:
+        errors = [e for e in errors if e[0] in lines]
+    if errors:
+        report = "\n".join(f"  line {n}: {msg}" for n, msg in errors)
+        reports.append(f"Lint errors in lines you changed in {path}, fix them:\n{report}")
+if reports:
+    print("\n".join(reports), file=sys.stderr)
     sys.exit(2)

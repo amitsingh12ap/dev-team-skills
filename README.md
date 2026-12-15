@@ -26,7 +26,7 @@ git clone https://github.com/amitsingh12ap/dev-team-skills && cd dev-team-skills
 
 You get the same roles as skills named `dev-team-frontend-dev`, `dev-team-backend-dev` and so on. Ask for one by name ("use dev-team-backend-dev to add a refunds endpoint"); some tools also pick one from your request. Outside Codex, each skill includes the role guides of the agents it uses, so it also works in tools that can't start subagents. To update, run `git pull` and the same install command again.
 
-Codex: `./install.sh codex` also installs the agents as Codex subagents in `~/.codex/agents` (`dev-team-dev`, `dev-team-qa`, `dev-team-pm`, …), so `dev-team-full-stack-dev` splits work across them as it does in Claude Code. Codex only sees skill names, not descriptions, so call a role by name: type `$dev-team-backend-dev add a refunds endpoint`, or pick one from `/skills`. The lint-on-edit hook is Claude Code only for now.
+Codex: `./install.sh codex` also installs the agents as Codex subagents in `~/.codex/agents` (`dev-team-dev`, `dev-team-qa`, `dev-team-pm`, …), so `dev-team-full-stack-dev` splits work across them as it does in Claude Code. Codex only sees skill names, not descriptions, so call a role by name: type `$dev-team-backend-dev add a refunds endpoint`, or pick one from `/skills`. It also installs the lint hook into `~/.codex/hooks.json` (your own hooks there are kept); approve it once with `/hooks` in Codex.
 
 Gemini CLI: skills are experimental; turn them on in settings first, then check with `/skills`.
 
@@ -64,7 +64,7 @@ Each command hands the work to one of six subagents (`dev`, `qa`, `pm`, `devops`
 ## Code quality built in
 
 - **`code-standards` skill**: `dev` and `qa` load it automatically. It covers structure, naming, types, errors and tests, with a lint/typecheck/test done checklist. Rules in the repo's `CLAUDE.md` win over it.
-- **Lint hook**: after every edit, the repo's own ESLint (JS/TS) or Ruff (Python) checks the file, and errors on the lines Claude changed go straight back to Claude to fix. Repos without a linter are skipped. Needs `python3`.
+- **Lint hook**: after every edit, the repo's own ESLint (JS/TS) or Ruff (Python) checks the file, and errors on the lines the agent changed go straight back to it to fix (Claude Code, and Codex after `./install.sh codex`). Repos without a linter are skipped. Needs `python3`.
 
 ## What each role can do
 
