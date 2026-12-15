@@ -14,6 +14,12 @@ case "${1:-}" in
   *) echo "usage: ./install.sh codex|gemini|opencode|cursor  or  ./install.sh --dir <skills folder>" >&2; exit 1 ;;
 esac
 
+# Re-run this install after every git pull (.githooks/post-merge reads dev-team.target).
+if [ "$1" != --dir ]; then
+  git -C "$src" config core.hooksPath .githooks
+  git -C "$src" config --get-all dev-team.target "^$1\$" > /dev/null || git -C "$src" config --add dev-team.target "$1"
+fi
+
 rm -rf "$dest"/dev-team-*  # drop roles that were renamed or removed since the last install
 
 body() { awk '/^---$/ && n < 2 { n++; next } n >= 2' "$1"; }
